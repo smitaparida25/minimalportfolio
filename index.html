@@ -284,11 +284,10 @@
             position: relative;
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 4rem;
-            align-items: center;
+        .hero-info {
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         .status-pill {
@@ -323,11 +322,11 @@
         }
 
         .hero h1 {
-            font-size: 4.2rem;
+            font-size: 4.75rem;
             font-weight: 800;
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 1.1rem;
         }
 
         .hero-role-wrapper {
@@ -337,6 +336,7 @@
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
             flex-wrap: wrap;
         }
@@ -367,16 +367,17 @@
             font-size: 1.15rem;
             color: var(--text-secondary);
             line-height: 1.8;
-            max-width: 580px;
-            margin-bottom: 2.5rem;
+            max-width: 640px;
+            margin: 0 auto 2.5rem;
         }
 
         .hero-cta-group {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 1.25rem;
             flex-wrap: wrap;
-            margin-bottom: 3rem;
+            margin-bottom: 2.75rem;
         }
 
         .btn-primary {
@@ -427,6 +428,7 @@
         .hero-socials {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 1.2rem;
         }
 
@@ -449,112 +451,6 @@
             border-color: var(--accent);
             background: rgba(100, 255, 218, 0.1);
             transform: translateY(-3px);
-        }
-
-        /* Hero Interactive Terminal / Card Visual */
-        .hero-visual {
-            position: relative;
-        }
-
-        .tech-orbit-card {
-            background: var(--bg-card);
-            border: 1px solid var(--bg-card-border);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-md), 0 0 40px rgba(100, 255, 218, 0.05);
-            position: relative;
-            overflow: hidden;
-            transition: var(--transition-smooth);
-        }
-
-        .tech-orbit-card:hover {
-            border-color: var(--border-hover);
-            box-shadow: var(--shadow-md), 0 0 50px rgba(100, 255, 218, 0.12);
-        }
-
-        .card-header-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .window-controls {
-            display: flex;
-            gap: 6px;
-        }
-
-        .window-ctrl {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-        .ctrl-red { background: #ef4444; }
-        .ctrl-yellow { background: #f59e0b; }
-        .ctrl-green { background: #10b981; }
-
-        .file-tab {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .code-snippet {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            line-height: 1.7;
-            color: #cbd5e1;
-        }
-        .code-key { color: #f43f5e; }
-        .code-str { color: #64ffda; }
-        .code-num { color: #fbbf24; }
-        .code-bool { color: #8b5cf6; }
-        .code-comment { color: #64748b; font-style: italic; }
-
-        /* Floating Tech Pills */
-        .floating-pill {
-            position: absolute;
-            background: var(--bg-elevated);
-            border: 1px solid rgba(100, 255, 218, 0.2);
-            padding: 0.5rem 1rem;
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-            animation: floatPill 6s ease-in-out infinite;
-        }
-
-        .pill-1 {
-            top: -20px;
-            right: 20px;
-            animation-delay: 0s;
-        }
-
-        .pill-2 {
-            bottom: -20px;
-            left: -15px;
-            animation-delay: 2s;
-        }
-
-        .pill-3 {
-            bottom: 30px;
-            right: -25px;
-            animation-delay: 4s;
-        }
-
-        @keyframes floatPill {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
         }
 
         /* Metric Bar below Hero */
@@ -1720,9 +1616,7 @@
            RESPONSIVE BREAKPOINTS
         ------------------------------------------------------------- */
         @media (max-width: 1024px) {
-            .hero h1 { font-size: 3.5rem; }
-            .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .hero-visual { max-width: 550px; margin: 0 auto; }
+            .hero h1 { font-size: 3.75rem; }
             .about-grid { grid-template-columns: 1fr; gap: 3rem; }
             .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
             .consistency-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1769,93 +1663,50 @@
         <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-info">
-                        <div class="status-pill">
-                            <span class="status-dot"></span>
-                            Available for Software Engineer Roles
-                        </div>
-
-                        <span class="hero-intro">Hi, my name is</span>
-                        <h1>Smita Parida</h1>
-
-                        <div class="hero-role-wrapper">
-                            <span>I build</span>
-                            <span class="typed-role" id="roleText">high-performance web apps</span>
-                            <span class="cursor-blink"></span>
-                        </div>
-
-                        <p class="hero-desc">
-                            Full Stack Developer specializing in high-throughput backend services (Java, Spring Boot, PostgreSQL) and interactive, responsive frontends (React, Next.js). Passionate about distributed systems, clean architecture, and building accessible digital products.
-                        </p>
-
-                        <div class="hero-cta-group">
-                            <a href="#projects" class="btn-primary">
-                                Explore Projects <i class="fas fa-arrow-down"></i>
-                            </a>
-                            <a href="https://drive.google.com/file/d/1dbcSR5oM7UeXzYamjb0mYJJBM3z4NIbR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                                <i class="fas fa-file-alt"></i> View Resume
-                            </a>
-                            <a href="#contact" class="btn-secondary">
-                                Get In Touch
-                            </a>
-                        </div>
-
-                        <div class="hero-socials">
-                            <a href="https://github.com/smitaparida25" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="GitHub Profile" aria-label="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/smitaparida/" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="LinkedIn Profile" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="https://leetcode.com/u/smitaparida/" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="LeetCode Profile" aria-label="LeetCode">
-                                <i class="fas fa-code"></i>
-                            </a>
-                            <a href="mailto:Smitaparida182005@gmail.com" class="hero-social-link" title="Send Email" aria-label="Email">
-                                <i class="fas fa-envelope"></i>
-                            </a>
-                        </div>
+                <div class="hero-info">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        Available for Software Engineer Roles
                     </div>
 
-                    <!-- Hero Visual Terminal Card -->
-                    <div class="hero-visual">
-                        <div class="floating-pill pill-1">
-                            <i class="fab fa-java" style="color: #f89820;"></i> Spring Boot & Java
-                        </div>
-                        <div class="floating-pill pill-2">
-                            <i class="fab fa-react" style="color: #61dafb;"></i> React & Next.js
-                        </div>
-                        <div class="floating-pill pill-3">
-                            <i class="fas fa-database" style="color: #336791;"></i> PostgreSQL & Redis
-                        </div>
+                    <span class="hero-intro">Hi, my name is</span>
+                    <h1>Smita Parida</h1>
 
-                        <div class="tech-orbit-card">
-                            <div class="card-header-bar">
-                                <div class="window-controls">
-                                    <span class="window-ctrl ctrl-red"></span>
-                                    <span class="window-ctrl ctrl-yellow"></span>
-                                    <span class="window-ctrl ctrl-green"></span>
-                                </div>
-                                <span class="file-tab"><i class="fas fa-terminal"></i> engineer_profile.ts</span>
-                            </div>
+                    <div class="hero-role-wrapper">
+                        <span>I build</span>
+                        <span class="typed-role" id="roleText">high-performance web apps</span>
+                        <span class="cursor-blink"></span>
+                    </div>
 
-                            <pre class="code-snippet"><code><span class="code-comment">// Software Engineer & Builder</span>
-<span class="code-key">const</span> engineer = {
-  <span class="code-key">name</span>: <span class="code-str">"Smita Parida"</span>,
-  <span class="code-key">location</span>: <span class="code-str">"Noida, India"</span>,
-  <span class="code-key">currentRole</span>: <span class="code-str">"Full Stack Intern @ Greytip"</span>,
-  <span class="code-key">coreStack</span>: [
-    <span class="code-str">"Java"</span>, <span class="code-str">"Spring Boot"</span>,
-    <span class="code-str">"React"</span>, <span class="code-str">"Next.js"</span>,
-    <span class="code-str">"PostgreSQL"</span>, <span class="code-str">"Redis"</span>
-  ],
-  <span class="code-key">publishedAuthor</span>: <span class="code-bool">true</span>, <span class="code-comment">// IEEE 2024</span>
-  <span class="code-key">openToRelocate</span>: <span class="code-bool">true</span>,
-  <span class="code-key">solveProblem</span>: () =&gt; {
-    <span class="code-key">return</span> <span class="code-str">"Clean, performant & resilient"</span>;
-  }
-};</code></pre>
-                        </div>
+                    <p class="hero-desc">
+                        Full Stack Developer specializing in high-throughput backend services (Java, Spring Boot, PostgreSQL) and interactive, responsive frontends (React, Next.js). Passionate about distributed systems, clean architecture, and building accessible digital products.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn-primary">
+                            Explore Projects <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1dbcSR5oM7UeXzYamjb0mYJJBM3z4NIbR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <i class="fas fa-file-alt"></i> View Resume
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            Get In Touch
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="https://github.com/smitaparida25" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="GitHub Profile" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/smitaparida/" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="LinkedIn Profile" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://leetcode.com/u/smitaparida/" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="LeetCode Profile" aria-label="LeetCode">
+                            <i class="fas fa-code"></i>
+                        </a>
+                        <a href="mailto:Smitaparida182005@gmail.com" class="hero-social-link" title="Send Email" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
                     </div>
                 </div>
 
