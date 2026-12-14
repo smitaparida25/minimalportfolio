@@ -43,8 +43,11 @@
             --accent-purple: #9d174d;
             --accent-purple-glow: rgba(157, 23, 77, 0.18);
             --accent-pink: #f43f5e;
+            --gold: #d97706;
+            --gold-bright: #f59e0b;
+            --gold-soft: rgba(217, 119, 6, 0.14);
 
-            --gradient-primary: linear-gradient(135deg, #be185d 0%, #db2777 50%, #f43f5e 100%);
+            --gradient-primary: linear-gradient(135deg, #be185d 0%, #db2777 50%, #d97706 100%);
             --gradient-accent: linear-gradient(135deg, #db2777 0%, #be185d 100%);
             --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 248, 0.9) 100%);
 
@@ -1549,7 +1552,7 @@
             display: flex;
             align-items: center;
             gap: 0.6rem;
-            z-index: 3000;
+            z-index: 4000;
             opacity: 0;
             visibility: hidden;
             transition: var(--transition-smooth);
@@ -1567,7 +1570,7 @@
             inset: 0;
             background: rgba(42, 24, 36, 0.85);
             backdrop-filter: blur(12px);
-            z-index: 2500;
+            z-index: 3500;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1615,6 +1618,453 @@
         }
 
         /* -------------------------------------------------------------
+           SKY-REALM BLOSSOM DRAGON GAME MODE
+        ------------------------------------------------------------- */
+        body.flight-mode-active {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        body.flight-mode-active #portfolioMain,
+        body.flight-mode-active #portfolioFooter,
+        body.flight-mode-active .back-to-top-btn,
+        body.flight-mode-active .scroll-progress,
+        body.flight-mode-active .classic-mode-fab {
+            display: none !important;
+        }
+
+        body:not(.flight-mode-active) #skyRealmWorld {
+            display: none !important;
+        }
+
+        .classic-mode-fab {
+            position: fixed;
+            top: 22px;
+            right: 24px;
+            z-index: 1200;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            color: var(--accent-deep);
+            border: 1px solid rgba(217, 119, 6, 0.35);
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md), 0 0 20px rgba(219, 39, 119, 0.14);
+            transition: var(--transition-smooth);
+        }
+
+        .classic-mode-fab:hover {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        #skyRealmWorld {
+            position: fixed;
+            inset: 0;
+            z-index: 1500;
+            overflow: hidden;
+            background: linear-gradient(180deg, #fff8fa 0%, #ffeef4 52%, #fde2ec 100%);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #skyCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .flight-hud-top {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .hud-panel {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(217, 119, 6, 0.28);
+            border-radius: var(--radius-md);
+            padding: 0.7rem 1.1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hud-identity {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .hud-crest {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gradient-primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
+            flex-shrink: 0;
+        }
+
+        .hud-title-group h2 {
+            font-size: 1.05rem;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .hud-rank {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--gold);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.15rem;
+        }
+
+        .hud-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            margin-left: 0.75rem;
+            padding-left: 1rem;
+            border-left: 1px solid rgba(190, 24, 93, 0.14);
+        }
+
+        .hud-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hud-stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+
+        .hud-stat-val {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-deep);
+        }
+
+        .hud-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            pointer-events: auto;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .hud-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.05rem;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(190, 24, 93, 0.22);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .hud-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent-deep);
+            background: #fff1f5;
+            transform: translateY(-2px);
+        }
+
+        .hud-btn.breath-btn {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(219, 39, 119, 0.26);
+        }
+
+        .hud-btn.breath-btn:hover {
+            color: #ffffff;
+            filter: brightness(1.06);
+        }
+
+        .flight-controls-hint {
+            position: absolute;
+            top: 90px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(190, 24, 93, 0.14);
+            border-radius: var(--radius-full);
+            padding: 0.4rem 0.95rem;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+            z-index: 9;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .flight-controls-hint kbd {
+            background: #fff1f5;
+            border: 1px solid rgba(190, 24, 93, 0.2);
+            border-radius: 5px;
+            padding: 0.1rem 0.4rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--accent-deep);
+            font-weight: 600;
+        }
+
+        .realm-interact-banner {
+            position: absolute;
+            bottom: 86px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1.5px solid var(--gold);
+            border-radius: var(--radius-full);
+            padding: 0.55rem 1.3rem;
+            box-shadow: var(--shadow-md), 0 0 24px rgba(217, 119, 6, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .realm-interact-banner.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .realm-interact-banner .enter-pill {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+        }
+
+        .realm-dock {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: calc(100vw - 32px);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(217, 119, 6, 0.26);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-md);
+            overflow-x: auto;
+            z-index: 10;
+            scrollbar-width: none;
+        }
+
+        .realm-dock::-webkit-scrollbar {
+            display: none;
+        }
+
+        .realm-dock-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: var(--radius-full);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .realm-dock-btn:hover {
+            background: #fff1f5;
+            color: var(--accent-deep);
+        }
+
+        .realm-dock-btn.active {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .realm-dock-btn.discovered:not(.active) {
+            border-color: rgba(217, 119, 6, 0.35);
+            background: rgba(254, 243, 199, 0.45);
+            color: var(--text-primary);
+        }
+
+        .realm-dock-btn .done-dot {
+            color: var(--gold);
+            font-size: 0.72rem;
+        }
+
+        /* Realm Quest Modal (Mounts Real Portfolio Sections) */
+        .realm-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2600;
+            background: rgba(42, 24, 36, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .realm-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .realm-modal-shell {
+            width: 100%;
+            max-width: 1120px;
+            max-height: 90vh;
+            background: var(--bg-base);
+            border: 2px solid rgba(217, 119, 6, 0.38);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 70px rgba(42, 24, 36, 0.28), 0 0 0 6px rgba(255, 248, 250, 0.45);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(16px) scale(0.98);
+            transition: var(--transition-smooth);
+        }
+
+        .realm-modal.active .realm-modal-shell {
+            transform: translateY(0) scale(1);
+        }
+
+        .realm-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.6rem;
+            background: linear-gradient(90deg, #fff1f5 0%, #fffbeb 100%);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.22);
+        }
+
+        .realm-modal-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .realm-modal-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold);
+            background: rgba(217, 119, 6, 0.12);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            padding: 0.25rem 0.7rem;
+            border-radius: var(--radius-full);
+        }
+
+        .realm-modal-title h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .realm-modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(190, 24, 93, 0.2);
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .realm-modal-close:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .realm-modal-body {
+            overflow-y: auto;
+            padding: 1.5rem 0 2.5rem;
+        }
+
+        .realm-modal-body section {
+            padding: 1.5rem 0;
+        }
+
+        .realm-modal-body .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hud-stats { display: none; }
+            .flight-controls-hint { display: none; }
+            .hud-panel { padding: 0.55rem 0.85rem; }
+            .hud-crest { width: 34px; height: 34px; font-size: 1rem; }
+            .hud-title-group h2 { font-size: 0.92rem; }
+            .hud-btn { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
+            .realm-modal { padding: 0.75rem; }
+        }
+
+        /* -------------------------------------------------------------
            RESPONSIVE BREAKPOINTS
         ------------------------------------------------------------- */
         @media (max-width: 1024px) {
@@ -1652,7 +2102,7 @@
         }
     </style>
 </head>
-<body>
+<body class="flight-mode-active">
 
     <!-- Ambient Visual Glow & Mesh -->
     <div class="ambient-mesh"></div>
@@ -1661,7 +2111,80 @@
     <!-- Scroll Progress Indicator -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <main>
+    <!-- Toggle back to Sky-Realm Game from Classic Scroll Mode -->
+    <button class="classic-mode-fab" id="enterFlightBtn" aria-label="Enter Sky-Realm Dragon Game">
+        <i class="fas fa-dragon"></i> Fly Sky Realm
+    </button>
+
+    <!-- Sky-Realm Blossom Dragon Interactive World -->
+    <div id="skyRealmWorld" aria-label="Celestial Blossom Dragon Sky Realm">
+        <canvas id="skyCanvas"></canvas>
+
+        <div class="flight-hud-top">
+            <div class="hud-panel hud-identity">
+                <div class="hud-crest"><i class="fas fa-dragon"></i></div>
+                <div class="hud-title-group">
+                    <h2>Smita Parida</h2>
+                    <div class="hud-rank" id="dragonRankLabel">
+                        <i class="fas fa-wand-magic-sparkles"></i> Blossom Hatchling
+                    </div>
+                </div>
+                <div class="hud-stats">
+                    <div class="hud-stat">
+                        <span class="hud-stat-label">Realms</span>
+                        <span class="hud-stat-val" id="realmsCountLabel">0 / 7</span>
+                    </div>
+                    <div class="hud-stat">
+                        <span class="hud-stat-label">Spirit</span>
+                        <span class="hud-stat-val" id="spiritScoreLabel">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button class="hud-btn breath-btn" id="breathBtn" title="Breathe Sakura Petals (Space)">
+                    <i class="fas fa-wind"></i> Sakura Breath
+                </button>
+                <a href="https://drive.google.com/file/d/1dbcSR5oM7UeXzYamjb0mYJJBM3z4NIbR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="hud-btn">
+                    <i class="fas fa-file-alt"></i> Resume
+                </a>
+                <button class="hud-btn" id="classicViewBtn" title="Switch to Classic Portfolio Scroll View">
+                    <i class="fas fa-scroll"></i> Classic View
+                </button>
+            </div>
+        </div>
+
+        <div class="flight-controls-hint">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows or Drag to Fly</span>
+            <span>·</span>
+            <span><kbd>Space</kbd> Sakura Breath</span>
+            <span>·</span>
+            <span>Click an Island to Explore</span>
+        </div>
+
+        <button class="realm-interact-banner" id="realmInteractBanner">
+            <span id="nearbyIslandTitle">Origin Nest</span>
+            <span class="enter-pill">Press <kbd style="background: rgba(255,255,255,0.22); border:none; color:#fff; padding:0 4px;">E</kbd> or Click</span>
+        </button>
+
+        <nav class="realm-dock" id="realmDock" aria-label="Sky Islands Fast Travel"></nav>
+    </div>
+
+    <!-- Realm Quest Modal (Displays Portfolio Sections inside Sky Mode) -->
+    <div class="realm-modal" id="realmModal" role="dialog" aria-modal="true" aria-labelledby="realmModalHeading">
+        <div class="realm-modal-shell">
+            <div class="realm-modal-header">
+                <div class="realm-modal-title">
+                    <span class="realm-modal-badge" id="realmModalBadge">Sky Island</span>
+                    <h3 id="realmModalHeading">Realm</h3>
+                </div>
+                <button class="realm-modal-close" id="realmModalClose" aria-label="Close Realm">&times;</button>
+            </div>
+            <div class="realm-modal-body" id="realmModalBody"></div>
+        </div>
+    </div>
+
+    <main id="portfolioMain">
         <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="container">
@@ -2385,7 +2908,7 @@
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer id="portfolioFooter">
         <div class="container footer-content">
             <a href="#home" class="brand-logo">
                 <span class="dot"></span> Smita<span>Parida</span>
@@ -2566,6 +3089,854 @@
                         lightboxModal.classList.remove('active');
                     }
                 });
+            }
+
+            // 10. Sky-Realm Blossom Dragon Game Engine
+            const skyWorldEl = document.getElementById('skyRealmWorld');
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const classicViewBtn = document.getElementById('classicViewBtn');
+            const enterFlightBtn = document.getElementById('enterFlightBtn');
+            const breathBtn = document.getElementById('breathBtn');
+            const realmDock = document.getElementById('realmDock');
+            const realmInteractBanner = document.getElementById('realmInteractBanner');
+            const nearbyIslandTitle = document.getElementById('nearbyIslandTitle');
+            const realmsCountLabel = document.getElementById('realmsCountLabel');
+            const spiritScoreLabel = document.getElementById('spiritScoreLabel');
+            const dragonRankLabel = document.getElementById('dragonRankLabel');
+
+            const realmModal = document.getElementById('realmModal');
+            const realmModalBody = document.getElementById('realmModalBody');
+            const realmModalHeading = document.getElementById('realmModalHeading');
+            const realmModalBadge = document.getElementById('realmModalBadge');
+            const realmModalClose = document.getElementById('realmModalClose');
+
+            const realms = [
+                { id: 'about', name: 'Origin Nest', subtitle: 'About Me', icon: 'fa-feather-pointed', sections: ['about'], x: 540, yRatio: 0.56, accent: '#db2777', kind: 'nest' },
+                { id: 'skills', name: 'Elemental Forges', subtitle: 'Technical Stack', icon: 'fa-fire-flame-curved', sections: ['skills'], x: 1140, yRatio: 0.41, accent: '#e11d48', kind: 'forge' },
+                { id: 'experience', name: 'Guild Quests', subtitle: 'Work Experience', icon: 'fa-scroll', sections: ['experience'], x: 1760, yRatio: 0.58, accent: '#be185d', kind: 'pagoda' },
+                { id: 'projects', name: 'Blossom Vault', subtitle: 'Featured Projects', icon: 'fa-gem', sections: ['projects'], x: 2400, yRatio: 0.43, accent: '#d97706', kind: 'vault' },
+                { id: 'research', name: 'Ancient Shrine', subtitle: 'IEEE Research', icon: 'fa-book-open', sections: ['research'], x: 3020, yRatio: 0.57, accent: '#9d174d', kind: 'shrine' },
+                { id: 'consistency', name: 'Trial Grounds', subtitle: 'Proof of Work', icon: 'fa-trophy', sections: ['consistency'], x: 3640, yRatio: 0.42, accent: '#db2777', kind: 'monolith' },
+                { id: 'contact', name: 'Summoning Stone', subtitle: 'Contact & Beyond', icon: 'fa-paper-plane', sections: ['contact', 'beyond'], x: 4240, yRatio: 0.55, accent: '#be185d', kind: 'portal' }
+            ];
+
+            const WORLD_WIDTH = 4720;
+            const discovered = new Set();
+            let spiritScore = 0;
+            let activeMounted = [];
+            let flightActive = document.body.classList.contains('flight-mode-active');
+            let animFrameId = null;
+
+            // Dragon & Camera state
+            const dragon = {
+                x: 200,
+                y: 300,
+                vx: 0,
+                vy: 0,
+                angle: 0,
+                facing: 1,
+                wingPhase: 0,
+                trail: [],
+                targetX: null,
+                targetY: null,
+                autoOpenRealm: null
+            };
+            let cameraX = 0;
+            let viewW = window.innerWidth;
+            let viewH = window.innerHeight;
+            let keys = {};
+            let pointerSteering = false;
+            let pointerScreenX = 0;
+            let pointerScreenY = 0;
+            let nearbyRealm = null;
+            let breathCooldown = 0;
+
+            // Ambient sky petals, rings, lanterns & fire particles
+            const petals = Array.from({ length: 42 }, () => ({
+                x: Math.random() * 1800,
+                y: Math.random() * 900,
+                vx: -0.4 - Math.random() * 0.7,
+                vy: 0.45 + Math.random() * 0.65,
+                size: 4 + Math.random() * 5,
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.04
+            }));
+
+            const rings = [];
+            for (let i = 0; i < realms.length - 1; i++) {
+                const a = realms[i];
+                const b = realms[i + 1];
+                const midX = (a.x + b.x) / 2;
+                const midYRatio = (a.yRatio + b.yRatio) / 2 - 0.1;
+                rings.push({ x: midX - 95, yRatio: midYRatio + 0.04, collected: false, pulse: Math.random() * 6 });
+                rings.push({ x: midX + 95, yRatio: midYRatio - 0.03, collected: false, pulse: Math.random() * 6 });
+            }
+
+            const lanterns = realms.map((r, idx) => ({
+                x: r.x - 150 + (idx % 2) * 300,
+                yRatio: 0.25 + (idx % 3) * 0.06,
+                lit: false,
+                sway: Math.random() * 6
+            }));
+
+            const clouds = Array.from({ length: 18 }, (_, i) => ({
+                x: i * 280 + Math.random() * 120,
+                yRatio: 0.14 + Math.random() * 0.68,
+                w: 140 + Math.random() * 140,
+                speed: 0.12 + Math.random() * 0.18,
+                alpha: 0.35 + Math.random() * 0.35
+            }));
+
+            const particles = [];
+
+            function spawnBurst(x, y, count, isBreath = false, dirX = 1, dirY = 0) {
+                for (let i = 0; i < count; i++) {
+                    const spread = isBreath ? 0.55 : Math.PI * 2;
+                    const baseAngle = isBreath ? Math.atan2(dirY, dirX) : 0;
+                    const a = baseAngle + (Math.random() - 0.5) * spread;
+                    const spd = isBreath ? (5 + Math.random() * 6) : (1.5 + Math.random() * 4.5);
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(a) * spd,
+                        vy: Math.sin(a) * spd,
+                        life: 1,
+                        decay: isBreath ? 0.024 : 0.018,
+                        size: isBreath ? (4 + Math.random() * 6) : (3 + Math.random() * 4),
+                        color: Math.random() > 0.35 ? '#f472b6' : (Math.random() > 0.5 ? '#fbbf24' : '#db2777')
+                    });
+                }
+            }
+
+            function updateHudStats() {
+                if (realmsCountLabel) realmsCountLabel.textContent = `${discovered.size} / ${realms.length}`;
+                if (spiritScoreLabel) spiritScoreLabel.textContent = spiritScore;
+                if (dragonRankLabel) {
+                    let rank = 'Blossom Hatchling';
+                    if (discovered.size >= 7) rank = 'Celestial Sovereign';
+                    else if (discovered.size >= 4) rank = 'Rose-Gold Wyrm';
+                    else if (discovered.size >= 2) rank = 'Sakura Drake';
+                    dragonRankLabel.innerHTML = `<i class="fas fa-wand-magic-sparkles"></i> ${rank}`;
+                }
+                if (realmDock) {
+                    realmDock.querySelectorAll('.realm-dock-btn').forEach(btn => {
+                        const rid = btn.getAttribute('data-realm');
+                        const isDone = discovered.has(rid);
+                        btn.classList.toggle('discovered', isDone);
+                        const dot = btn.querySelector('.done-dot');
+                        if (dot) dot.style.display = isDone ? 'inline' : 'none';
+                    });
+                }
+            }
+
+            function buildDock() {
+                if (!realmDock) return;
+                realmDock.innerHTML = '';
+                realms.forEach((realm, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'realm-dock-btn';
+                    btn.setAttribute('data-realm', realm.id);
+                    btn.innerHTML = `<i class="fas ${realm.icon}"></i> <span>${i + 1}. ${realm.name}</span> <i class="fas fa-check-circle done-dot" style="display:none;"></i>`;
+                    btn.addEventListener('click', () => flyToRealm(realm, true));
+                    realmDock.appendChild(btn);
+                });
+            }
+
+            function flyToRealm(realm, openOnArrive = true) {
+                dragon.targetX = realm.x;
+                dragon.targetY = realm.yRatio * viewH - 60;
+                dragon.autoOpenRealm = openOnArrive ? realm : null;
+                if (realmDock) {
+                    realmDock.querySelectorAll('.realm-dock-btn').forEach(b => {
+                        b.classList.toggle('active', b.getAttribute('data-realm') === realm.id);
+                    });
+                }
+            }
+
+            function openRealmModal(realm) {
+                if (!realmModal || !realmModalBody) return;
+                restoreMountedSections();
+
+                const isNew = !discovered.has(realm.id);
+                discovered.add(realm.id);
+                if (isNew) {
+                    spiritScore += 100;
+                    showToast(`Realm Discovered: ${realm.name} (+100 Spirit)`);
+                    if (discovered.size === realms.length) {
+                        setTimeout(() => showToast('All 7 Realms Discovered! Evolved to Celestial Sovereign!'), 1800);
+                    }
+                }
+                updateHudStats();
+
+                realmModalBadge.textContent = realm.subtitle;
+                realmModalHeading.textContent = realm.name;
+
+                realm.sections.forEach(secId => {
+                    const sec = document.getElementById(secId);
+                    if (sec && sec.parentNode) {
+                        const marker = document.createComment(`realm-slot-${secId}`);
+                        sec.parentNode.insertBefore(marker, sec);
+                        activeMounted.push({ node: sec, marker });
+                        realmModalBody.appendChild(sec);
+                    }
+                });
+
+                realmModalBody.scrollTop = 0;
+                realmModal.classList.add('active');
+            }
+
+            function restoreMountedSections() {
+                while (activeMounted.length > 0) {
+                    const item = activeMounted.pop();
+                    if (item.marker && item.marker.parentNode) {
+                        item.marker.parentNode.insertBefore(item.node, item.marker);
+                        item.marker.parentNode.removeChild(item.marker);
+                    }
+                }
+            }
+
+            function closeRealmModal() {
+                if (!realmModal) return;
+                realmModal.classList.remove('active');
+                restoreMountedSections();
+            }
+
+            if (realmModalClose) realmModalClose.addEventListener('click', closeRealmModal);
+            if (realmModal) {
+                realmModal.addEventListener('click', (e) => {
+                    if (e.target === realmModal) closeRealmModal();
+                });
+            }
+
+            if (realmInteractBanner) {
+                realmInteractBanner.addEventListener('click', () => {
+                    if (nearbyRealm) openRealmModal(nearbyRealm);
+                });
+            }
+
+            function triggerBreath() {
+                if (breathCooldown > 0) return;
+                breathCooldown = 14;
+                const headX = dragon.x + Math.cos(dragon.angle) * 28 * dragon.facing;
+                const headY = dragon.y + Math.sin(dragon.angle) * 18;
+                spawnBurst(headX, headY, 22, true, dragon.facing, Math.sin(dragon.angle) * 0.4);
+
+                lanterns.forEach(l => {
+                    const ly = l.yRatio * viewH;
+                    if (!l.lit && Math.hypot(l.x - headX, ly - headY) < 230) {
+                        l.lit = true;
+                        spiritScore += 25;
+                        spawnBurst(l.x, ly, 16, false);
+                        updateHudStats();
+                        showToast('Sky Lantern Ignited! +25 Spirit');
+                    }
+                });
+            }
+
+            if (breathBtn) breathBtn.addEventListener('click', triggerBreath);
+
+            function setMode(enableFlight) {
+                flightActive = enableFlight;
+                if (!enableFlight) {
+                    closeRealmModal();
+                    document.body.classList.remove('flight-mode-active');
+                    if (animFrameId) {
+                        cancelAnimationFrame(animFrameId);
+                        animFrameId = null;
+                    }
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                } else {
+                    document.body.classList.add('flight-mode-active');
+                    resizeCanvas();
+                    startFlightLoop();
+                }
+            }
+
+            if (classicViewBtn) classicViewBtn.addEventListener('click', () => setMode(false));
+            if (enterFlightBtn) enterFlightBtn.addEventListener('click', () => setMode(true));
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                viewW = window.innerWidth;
+                viewH = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(viewW * dpr);
+                canvas.height = Math.floor(viewH * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (dragon.trail.length === 0) {
+                    dragon.y = Math.max(150, viewH * 0.48);
+                } else if (dragon.y > viewH - 80) {
+                    dragon.y = viewH * 0.45;
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                if (flightActive) resizeCanvas();
+            });
+
+            // Input listeners
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (lightboxModal && lightboxModal.classList.contains('active')) {
+                        lightboxModal.classList.remove('active');
+                        return;
+                    }
+                    if (realmModal && realmModal.classList.contains('active')) {
+                        closeRealmModal();
+                        return;
+                    }
+                }
+                if (!flightActive) return;
+                if (realmModal && realmModal.classList.contains('active')) return;
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+                const k = e.key.toLowerCase();
+                keys[k] = true;
+                if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
+                    e.preventDefault();
+                }
+                if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+                    dragon.targetX = null;
+                    dragon.targetY = null;
+                    dragon.autoOpenRealm = null;
+                }
+                if (k === ' ') triggerBreath();
+                if ((k === 'e' || k === 'enter') && nearbyRealm) {
+                    openRealmModal(nearbyRealm);
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                keys[e.key.toLowerCase()] = false;
+            });
+
+            if (canvas) {
+                canvas.addEventListener('pointerdown', (e) => {
+                    if (!flightActive) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const sx = e.clientX - rect.left;
+                    const sy = e.clientY - rect.top;
+                    const wx = sx + cameraX;
+
+                    // Check if user clicked directly on an island
+                    for (const realm of realms) {
+                        const iy = realm.yRatio * viewH;
+                        if (Math.hypot(wx - realm.x, sy - (iy - 25)) < 115) {
+                            flyToRealm(realm, true);
+                            return;
+                        }
+                    }
+
+                    pointerSteering = true;
+                    pointerScreenX = sx;
+                    pointerScreenY = sy;
+                    dragon.targetX = null;
+                    dragon.autoOpenRealm = null;
+                });
+
+                canvas.addEventListener('pointermove', (e) => {
+                    if (!pointerSteering) return;
+                    const rect = canvas.getBoundingClientRect();
+                    pointerScreenX = e.clientX - rect.left;
+                    pointerScreenY = e.clientY - rect.top;
+                });
+
+                window.addEventListener('pointerup', () => {
+                    pointerSteering = false;
+                });
+            }
+
+            function drawRoundRectPath(x, y, w, h, r) {
+                ctx.beginPath();
+                if (typeof ctx.roundRect === 'function') {
+                    ctx.roundRect(x, y, w, h, r);
+                } else {
+                    ctx.moveTo(x + r, y);
+                    ctx.lineTo(x + w - r, y);
+                    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                    ctx.lineTo(x + w, y + h - r);
+                    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                    ctx.lineTo(x + r, y + h);
+                    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                    ctx.lineTo(x, y + r);
+                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.closePath();
+                }
+            }
+
+            // Drawing Helpers
+            function drawCloud(x, y, w, alpha) {
+                ctx.save();
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(x, y, w * 0.22, 0, Math.PI * 2);
+                ctx.arc(x + w * 0.22, y - w * 0.08, w * 0.28, 0, Math.PI * 2);
+                ctx.arc(x + w * 0.48, y, w * 0.22, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawIsland(realm, time) {
+                const bob = Math.sin(time * 0.0018 + realm.x * 0.01) * 7;
+                const ix = realm.x - cameraX;
+                const iy = realm.yRatio * viewH + bob;
+                if (ix < -260 || ix > viewW + 260) return;
+
+                const isNear = nearbyRealm && nearbyRealm.id === realm.id;
+                const isDone = discovered.has(realm.id);
+
+                ctx.save();
+                ctx.translate(ix, iy);
+
+                // Soft aura glow behind island
+                const aura = ctx.createRadialGradient(0, -18, 12, 0, -18, 125);
+                aura.addColorStop(0, isNear ? 'rgba(219, 39, 119, 0.28)' : 'rgba(244, 114, 182, 0.16)');
+                aura.addColorStop(1, 'rgba(255, 248, 250, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, -18, 125, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Hanging rocky earth underbelly
+                ctx.fillStyle = '#8a5a70';
+                ctx.beginPath();
+                ctx.moveTo(-88, 6);
+                ctx.lineTo(-55, 42);
+                ctx.lineTo(-14, 58);
+                ctx.lineTo(22, 46);
+                ctx.lineTo(62, 34);
+                ctx.lineTo(88, 6);
+                ctx.closePath();
+                ctx.fill();
+
+                // Warm rose-turf top cap
+                const turfGrad = ctx.createLinearGradient(-90, -10, 90, 14);
+                turfGrad.addColorStop(0, '#f9a8d4');
+                turfGrad.addColorStop(0.5, '#f472b6');
+                turfGrad.addColorStop(1, '#fb7185');
+                ctx.fillStyle = turfGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 96, 18, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = isNear ? '#d97706' : 'rgba(190, 24, 93, 0.35)';
+                ctx.lineWidth = isNear ? 2.5 : 1.5;
+                ctx.stroke();
+
+                // Landmark silhouette per realm
+                if (realm.kind === 'shrine' || realm.kind === 'pagoda') {
+                    // Torii / Shrine arch
+                    ctx.fillStyle = '#be185d';
+                    ctx.fillRect(-28, -56, 7, 54);
+                    ctx.fillRect(21, -56, 7, 54);
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillRect(-38, -62, 76, 8);
+                    ctx.fillStyle = '#9d174d';
+                    ctx.fillRect(-32, -46, 64, 5);
+                } else if (realm.kind === 'vault' || realm.kind === 'monolith') {
+                    // Crystal / Treasure obelisk
+                    ctx.fillStyle = realm.kind === 'vault' ? '#f59e0b' : '#db2777';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -72);
+                    ctx.lineTo(22, -26);
+                    ctx.lineTo(0, -4);
+                    ctx.lineTo(-22, -26);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff8fa';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                } else if (realm.kind === 'forge') {
+                    // Elemental crystals
+                    [-24, 0, 24].forEach((cx, idx) => {
+                        ctx.fillStyle = idx === 1 ? '#e11d48' : '#f472b6';
+                        ctx.beginPath();
+                        ctx.moveTo(cx, -54 - (idx === 1 ? 14 : 0));
+                        ctx.lineTo(cx + 10, -18);
+                        ctx.lineTo(cx, -2);
+                        ctx.lineTo(cx - 10, -18);
+                        ctx.closePath();
+                        ctx.fill();
+                    });
+                } else {
+                    // Blossom tree + golden lantern
+                    ctx.strokeStyle = '#6b3b4e';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.moveTo(-18, 0);
+                    ctx.quadraticCurveTo(-14, -30, -24, -52);
+                    ctx.stroke();
+
+                    [[-28, -58, 22], [-8, -64, 20], [-42, -48, 16]].forEach(([bx, by, br]) => {
+                        ctx.fillStyle = 'rgba(244, 114, 182, 0.88)';
+                        ctx.beginPath();
+                        ctx.arc(bx, by, br, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                    // Stone lantern
+                    ctx.fillStyle = '#fef3c7';
+                    ctx.strokeStyle = '#d97706';
+                    ctx.lineWidth = 1.5;
+                    ctx.fillRect(20, -28, 14, 24);
+                    ctx.strokeRect(20, -28, 14, 24);
+                }
+
+                // Floating Island Nameplate Pill
+                ctx.font = '700 13px "Fraunces", Georgia, serif';
+                const label = `${isDone ? '✓ ' : ''}${realm.name}`;
+                const tw = ctx.measureText(label).width;
+                const pw = tw + 26;
+                ctx.fillStyle = isNear ? '#be185d' : 'rgba(255, 255, 255, 0.94)';
+                ctx.strokeStyle = isNear ? '#f59e0b' : 'rgba(190, 24, 93, 0.28)';
+                ctx.lineWidth = 1.5;
+                drawRoundRectPath(-pw / 2, -104, pw, 28, 14);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = isNear ? '#ffffff' : '#2a1824';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, 0, -90);
+
+                ctx.restore();
+            }
+
+            function drawDragon(time) {
+                const evo = discovered.size >= 7 ? 3 : (discovered.size >= 4 ? 2 : (discovered.size >= 2 ? 1 : 0));
+                const trailLen = 14 + evo * 4;
+                dragon.trail.unshift({ x: dragon.x, y: dragon.y });
+                if (dragon.trail.length > trailLen) dragon.trail.pop();
+
+                // Flowing dragon tail & body segments
+                for (let i = dragon.trail.length - 1; i >= 1; i--) {
+                    const pt = dragon.trail[i];
+                    const t = 1 - i / dragon.trail.length;
+                    const r = 4 + t * (10 + evo * 1.2);
+                    ctx.fillStyle = i % 2 === 0
+                        ? `rgba(219, 39, 119, ${0.25 + t * 0.65})`
+                        : `rgba(244, 114, 182, ${0.25 + t * 0.65})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x - cameraX, pt.y, r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Golden dorsal fin sparkles for higher evolutions
+                    if (evo >= 1 && i % 3 === 0) {
+                        ctx.fillStyle = `rgba(245, 158, 11, ${0.4 + t * 0.5})`;
+                        ctx.beginPath();
+                        ctx.arc(pt.x - cameraX, pt.y - r * 0.85, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                const dx = dragon.x - cameraX;
+                const dy = dragon.y;
+                const flap = Math.sin(dragon.wingPhase) * 14;
+
+                ctx.save();
+                ctx.translate(dx, dy);
+                ctx.scale(dragon.facing, 1);
+                ctx.rotate(dragon.angle * dragon.facing * 0.35);
+
+                // Sovereign celestial halo
+                if (evo >= 3) {
+                    ctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 34 + Math.sin(time * 0.006) * 3, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Back wing
+                ctx.fillStyle = 'rgba(244, 114, 182, 0.72)';
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-4, -4);
+                ctx.quadraticCurveTo(-24, -36 - flap, -40, -18 - flap * 0.6);
+                ctx.quadraticCurveTo(-18, -8, -4, 4);
+                ctx.fill();
+                ctx.stroke();
+
+                // Dragon head & torso
+                const bodyGrad = ctx.createLinearGradient(-16, -12, 24, 12);
+                bodyGrad.addColorStop(0, '#db2777');
+                bodyGrad.addColorStop(1, '#f43f5e');
+                ctx.fillStyle = bodyGrad;
+                ctx.beginPath();
+                ctx.ellipse(2, 0, 20, 12, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Snout
+                ctx.beginPath();
+                ctx.ellipse(20, -2, 11, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Golden Horns
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(12, -8);
+                ctx.quadraticCurveTo(4, -22, -4, -20);
+                ctx.stroke();
+
+                // Front wing
+                ctx.fillStyle = 'rgba(251, 207, 232, 0.9)';
+                ctx.strokeStyle = '#be185d';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(2, -2);
+                ctx.quadraticCurveTo(-12, -40 - flap * 1.1, -30, -22 - flap * 0.7);
+                ctx.quadraticCurveTo(-12, -4, 2, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                // Luminous Eye
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(21, -4, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#2a1824';
+                ctx.beginPath();
+                ctx.arc(22, -4, 1.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function stepFlight(time) {
+                if (!flightActive || !ctx) return;
+                if (breathCooldown > 0) breathCooldown--;
+
+                // Background Dawn Blush Sky Gradient
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+                skyGrad.addColorStop(0, '#fff8fa');
+                skyGrad.addColorStop(0.55, '#ffeef4');
+                skyGrad.addColorStop(1, '#fde2ec');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, viewW, viewH);
+
+                // Glowing Celestial Sun Crest
+                const sunX = viewW * 0.78 - cameraX * 0.04;
+                const sunY = viewH * 0.22;
+                const sunGlow = ctx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 170);
+                sunGlow.addColorStop(0, 'rgba(254, 243, 199, 0.95)');
+                sunGlow.addColorStop(0.4, 'rgba(251, 207, 232, 0.45)');
+                sunGlow.addColorStop(1, 'rgba(255, 248, 250, 0)');
+                ctx.fillStyle = sunGlow;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 170, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Parallax Clouds
+                clouds.forEach(c => {
+                    c.x -= c.speed;
+                    if (c.x < -300) c.x = WORLD_WIDTH + 200;
+                    const cx = c.x - cameraX * 0.55;
+                    if (cx > -300 && cx < viewW + 300) {
+                        drawCloud(cx, c.yRatio * viewH, c.w, c.alpha);
+                    }
+                });
+
+                // Welcome Sky Banner at Realm Start
+                const welcomeX = 220 - cameraX;
+                if (welcomeX > -420 && welcomeX < viewW + 200) {
+                    const bannerY = Math.max(158, viewH * 0.23);
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#9d174d';
+                    ctx.font = '600 13px "JetBrains Mono", monospace';
+                    ctx.fillText('CELESTIAL BLOSSOM REALM', welcomeX, bannerY);
+                    ctx.fillStyle = '#2a1824';
+                    ctx.font = '800 34px "Fraunces", Georgia, serif';
+                    ctx.fillText('Smita Parida', welcomeX, bannerY + 42);
+                    ctx.fillStyle = '#5e4454';
+                    ctx.font = '500 15px "Inter", sans-serif';
+                    ctx.fillText('Full Stack Developer · Fly East to Explore Islands →', welcomeX, bannerY + 74);
+                    ctx.restore();
+                }
+
+                // Dragon Movement Physics
+                const modalOpen = realmModal && realmModal.classList.contains('active');
+                let ax = 0;
+                let ay = 0;
+                if (!modalOpen) {
+                    if (keys['a'] || keys['arrowleft']) ax -= 0.72;
+                    if (keys['d'] || keys['arrowright']) ax += 0.72;
+                    if (keys['w'] || keys['arrowup']) ay -= 0.65;
+                    if (keys['s'] || keys['arrowdown']) ay += 0.65;
+
+                    if (pointerSteering) {
+                        const targetWX = pointerScreenX + cameraX;
+                        const dx = targetWX - dragon.x;
+                        const dy = pointerScreenY - dragon.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 14) {
+                            ax += (dx / dist) * 0.75;
+                            ay += (dy / dist) * 0.75;
+                        }
+                    } else if (dragon.targetX !== null) {
+                        const dx = dragon.targetX - dragon.x;
+                        const dy = dragon.targetY - dragon.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 26) {
+                            const arriveRealm = dragon.autoOpenRealm;
+                            dragon.targetX = null;
+                            dragon.targetY = null;
+                            dragon.autoOpenRealm = null;
+                            if (arriveRealm) openRealmModal(arriveRealm);
+                        } else {
+                            ax += (dx / dist) * 0.95;
+                            ay += (dy / dist) * 0.95;
+                        }
+                    }
+                }
+
+                dragon.vx = (dragon.vx + ax) * 0.9;
+                dragon.vy = (dragon.vy + ay) * 0.9;
+                const speed = Math.hypot(dragon.vx, dragon.vy);
+                if (speed > 10.5) {
+                    dragon.vx = (dragon.vx / speed) * 10.5;
+                    dragon.vy = (dragon.vy / speed) * 10.5;
+                }
+
+                dragon.x = Math.max(70, Math.min(WORLD_WIDTH - 90, dragon.x + dragon.vx));
+                dragon.y = Math.max(96, Math.min(viewH - 96, dragon.y + dragon.vy));
+                if (Math.abs(dragon.vx) > 0.25) dragon.facing = dragon.vx >= 0 ? 1 : -1;
+                dragon.angle = Math.atan2(dragon.vy, Math.abs(dragon.vx) + 4);
+                dragon.wingPhase += 0.14 + speed * 0.025;
+
+                // Smooth Camera Follow
+                const desiredCam = Math.max(0, Math.min(WORLD_WIDTH - viewW, dragon.x - viewW * 0.36));
+                cameraX += (desiredCam - cameraX) * 0.09;
+
+                // Draw Golden Lantern Rings & Check Collection
+                rings.forEach(ring => {
+                    if (ring.collected) return;
+                    const ry = ring.yRatio * viewH + Math.sin(time * 0.003 + ring.pulse) * 6;
+                    if (Math.hypot(dragon.x - ring.x, dragon.y - ry) < 42) {
+                        ring.collected = true;
+                        spiritScore += 50;
+                        spawnBurst(ring.x, ry, 20, false);
+                        updateHudStats();
+                        showToast('Spirit Ring Collected! +50 Spirit');
+                        return;
+                    }
+                    const rx = ring.x - cameraX;
+                    if (rx < -60 || rx > viewW + 60) return;
+                    ctx.save();
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 3.5;
+                    ctx.shadowColor = 'rgba(245, 158, 11, 0.55)';
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.ellipse(rx, ry, 14, 24, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // Draw Sky Lanterns
+                lanterns.forEach(l => {
+                    const lx = l.x - cameraX;
+                    if (lx < -50 || lx > viewW + 50) return;
+                    const ly = l.yRatio * viewH + Math.sin(time * 0.002 + l.sway) * 8;
+                    ctx.save();
+                    ctx.translate(lx, ly);
+                    if (l.lit) {
+                        const lg = ctx.createRadialGradient(0, 0, 4, 0, 0, 36);
+                        lg.addColorStop(0, 'rgba(251, 191, 36, 0.65)');
+                        lg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                        ctx.fillStyle = lg;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 36, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = l.lit ? '#fde68a' : '#fff1f5';
+                    ctx.strokeStyle = l.lit ? '#d97706' : '#f472b6';
+                    ctx.lineWidth = 1.8;
+                    drawRoundRectPath(-10, -14, 20, 26, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // Draw Islands & Detect Proximity
+                nearbyRealm = null;
+                realms.forEach(realm => {
+                    const iy = realm.yRatio * viewH;
+                    if (Math.hypot(dragon.x - realm.x, dragon.y - (iy - 22)) < 118) {
+                        nearbyRealm = realm;
+                    }
+                    drawIsland(realm, time);
+                });
+
+                if (realmInteractBanner && nearbyIslandTitle) {
+                    if (nearbyRealm && !modalOpen) {
+                        nearbyIslandTitle.textContent = `${nearbyRealm.name} · ${nearbyRealm.subtitle}`;
+                        realmInteractBanner.classList.add('visible');
+                    } else {
+                        realmInteractBanner.classList.remove('visible');
+                    }
+                }
+
+                // Draw Dragon
+                drawDragon(time);
+
+                // Draw Burst & Breath Particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= p.decay;
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x - cameraX, p.y, p.size * p.life, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Draw Falling Sakura Petals
+                petals.forEach(pt => {
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.rot += pt.vRot;
+                    if (pt.y > viewH + 20) {
+                        pt.y = -15;
+                        pt.x = Math.random() * viewW;
+                    }
+                    if (pt.x < -20) pt.x = viewW + 15;
+                    ctx.save();
+                    ctx.translate(pt.x, pt.y);
+                    ctx.rotate(pt.rot);
+                    ctx.fillStyle = 'rgba(244, 114, 182, 0.55)';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, pt.size, pt.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                animFrameId = requestAnimationFrame(stepFlight);
+            }
+
+            function startFlightLoop() {
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                animFrameId = requestAnimationFrame(stepFlight);
+            }
+
+            buildDock();
+            updateHudStats();
+            if (flightActive) {
+                resizeCanvas();
+                startFlightLoop();
             }
         });
     </script>
