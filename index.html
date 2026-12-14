@@ -184,19 +184,6 @@
             pointer-events: none;
         }
 
-        /* Top Progress Bar */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: var(--gradient-primary);
-            z-index: 2000;
-            box-shadow: 0 0 10px rgba(219, 39, 119, 0.45);
-            transition: width 0.1s linear;
-        }
-
         /* -------------------------------------------------------------
            CONTAINER & LAYOUT UTILITIES
         ------------------------------------------------------------- */
@@ -1430,111 +1417,6 @@
             box-shadow: 0 10px 25px rgba(219, 39, 119, 0.32);
         }
 
-        /* -------------------------------------------------------------
-           FOOTER
-        ------------------------------------------------------------- */
-        footer {
-            padding: 4rem 0 2.5rem;
-            border-top: 1px solid rgba(190, 24, 93, 0.12);
-            background: #fff1f5;
-            position: relative;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.8rem;
-        }
-
-        .footer-nav {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .footer-nav a {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-        }
-
-        .footer-nav a:hover {
-            color: var(--accent-deep);
-        }
-
-        .footer-socials {
-            display: flex;
-            gap: 1.2rem;
-        }
-
-        .footer-social-link {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid rgba(190, 24, 93, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition-smooth);
-        }
-
-        .footer-social-link:hover {
-            color: var(--accent-deep);
-            border-color: var(--accent);
-            background: #fff8fa;
-            transform: translateY(-3px);
-        }
-
-        .copyright-text {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            text-align: center;
-        }
-
-        /* -------------------------------------------------------------
-           BACK TO TOP & TOAST NOTIFICATION
-        ------------------------------------------------------------- */
-        .back-to-top-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid var(--accent);
-            color: var(--accent-deep);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
-            cursor: pointer;
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(15px);
-            transition: var(--transition-smooth);
-            box-shadow: var(--shadow-md);
-        }
-
-        .back-to-top-btn.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-to-top-btn:hover {
-            background: var(--accent);
-            color: #ffffff;
-            box-shadow: 0 8px 24px var(--accent-glow);
-            transform: translateY(-4px);
-        }
-
         /* Toast Alert */
         .toast-msg {
             position: fixed;
@@ -1620,49 +1502,19 @@
         /* -------------------------------------------------------------
            SKY-REALM BLOSSOM DRAGON GAME MODE
         ------------------------------------------------------------- */
-        body.flight-mode-active {
+        body {
             overflow: hidden;
             height: 100vh;
         }
 
-        body.flight-mode-active #portfolioMain,
-        body.flight-mode-active #portfolioFooter,
-        body.flight-mode-active .back-to-top-btn,
-        body.flight-mode-active .scroll-progress,
-        body.flight-mode-active .classic-mode-fab {
-            display: none !important;
+        #portfolioMain {
+            display: none;
         }
 
-        body:not(.flight-mode-active) #skyRealmWorld {
-            display: none !important;
-        }
-
-        .classic-mode-fab {
-            position: fixed;
-            top: 22px;
-            right: 24px;
-            z-index: 1200;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            color: var(--accent-deep);
-            border: 1px solid rgba(217, 119, 6, 0.35);
-            padding: 0.6rem 1.2rem;
-            border-radius: var(--radius-full);
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-            box-shadow: var(--shadow-md), 0 0 20px rgba(219, 39, 119, 0.14);
-            transition: var(--transition-smooth);
-        }
-
-        .classic-mode-fab:hover {
-            background: var(--gradient-accent);
-            color: #ffffff;
-            border-color: transparent;
-            transform: translateY(-2px);
+        .hud-btn.muted {
+            color: var(--text-muted);
+            border-color: rgba(138, 109, 125, 0.28);
+            background: rgba(255, 255, 255, 0.72);
         }
 
         #skyRealmWorld {
@@ -2050,6 +1902,11 @@
             padding: 1.5rem 0;
         }
 
+        .realm-modal-body .hero {
+            min-height: auto;
+            padding: 0.5rem 0 2rem;
+        }
+
         .realm-modal-body .section-header {
             margin-bottom: 2.5rem;
         }
@@ -2102,19 +1959,11 @@
         }
     </style>
 </head>
-<body class="flight-mode-active">
+<body>
 
     <!-- Ambient Visual Glow & Mesh -->
     <div class="ambient-mesh"></div>
     <div class="grid-pattern"></div>
-
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- Toggle back to Sky-Realm Game from Classic Scroll Mode -->
-    <button class="classic-mode-fab" id="enterFlightBtn" aria-label="Enter Sky-Realm Dragon Game">
-        <i class="fas fa-dragon"></i> Fly Sky Realm
-    </button>
 
     <!-- Sky-Realm Blossom Dragon Interactive World -->
     <div id="skyRealmWorld" aria-label="Celestial Blossom Dragon Sky Realm">
@@ -2145,12 +1994,12 @@
                 <button class="hud-btn breath-btn" id="breathBtn" title="Breathe Sakura Petals (Space)">
                     <i class="fas fa-wind"></i> Sakura Breath
                 </button>
+                <button class="hud-btn" id="soundToggleBtn" title="Toggle Sound / Mute (M)" aria-pressed="false">
+                    <i class="fas fa-volume-up"></i> <span>Sound On</span>
+                </button>
                 <a href="https://drive.google.com/file/d/1dbcSR5oM7UeXzYamjb0mYJJBM3z4NIbR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="hud-btn">
                     <i class="fas fa-file-alt"></i> Resume
                 </a>
-                <button class="hud-btn" id="classicViewBtn" title="Switch to Classic Portfolio Scroll View">
-                    <i class="fas fa-scroll"></i> Classic View
-                </button>
             </div>
         </div>
 
@@ -2158,6 +2007,8 @@
             <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows or Drag to Fly</span>
             <span>·</span>
             <span><kbd>Space</kbd> Sakura Breath</span>
+            <span>·</span>
+            <span><kbd>M</kbd> Mute</span>
             <span>·</span>
             <span>Click an Island to Explore</span>
         </div>
@@ -2907,50 +2758,6 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer id="portfolioFooter">
-        <div class="container footer-content">
-            <a href="#home" class="brand-logo">
-                <span class="dot"></span> Smita<span>Parida</span>
-            </a>
-
-            <nav class="footer-nav">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#research">Research</a>
-                <a href="#consistency">Consistency</a>
-                <a href="#contact">Contact</a>
-            </nav>
-
-            <div class="footer-socials">
-                <a href="https://github.com/smitaparida25" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="GitHub Profile">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/smitaparida/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="LinkedIn Profile">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://leetcode.com/u/smitaparida/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="LeetCode Profile">
-                    <i class="fas fa-code"></i>
-                </a>
-                <a href="mailto:Smitaparida182005@gmail.com" class="footer-social-link" title="Email Me">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
-
-            <p class="copyright-text">
-                Designed &amp; Developed by Smita Parida. Crafted with clean semantics, performance &amp; purpose.
-            </p>
-        </div>
-    </footer>
-
-    <!-- Back to Top Button -->
-    <button class="back-to-top-btn" id="backToTopBtn" aria-label="Scroll back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
     <!-- Toast Notification -->
     <div class="toast-msg" id="toastMsg">
         <i class="fas fa-check-circle" style="color: var(--accent);"></i>
@@ -2968,32 +2775,7 @@
     <!-- JavaScript Interactivity -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Scroll Progress Bar & Back to Top
-            const scrollProgress = document.getElementById('scrollProgress');
-            const backToTopBtn = document.getElementById('backToTopBtn');
-
-            window.addEventListener('scroll', () => {
-                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const scrolled = (winScroll / height) * 100;
-                if (scrollProgress) scrollProgress.style.width = scrolled + '%';
-
-                if (backToTopBtn) {
-                    if (winScroll > 450) {
-                        backToTopBtn.classList.add('visible');
-                    } else {
-                        backToTopBtn.classList.remove('visible');
-                    }
-                }
-            }, { passive: true });
-
-            if (backToTopBtn) {
-                backToTopBtn.addEventListener('click', () => {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            }
-
-            // 2. Project Filtering
+            // 1. Project Filtering
             const filterBtns = document.querySelectorAll('.filter-btn');
             const projectCards = document.querySelectorAll('.project-card');
 
@@ -3091,12 +2873,11 @@
                 });
             }
 
-            // 10. Sky-Realm Blossom Dragon Game Engine
+            // 10. Sky-Realm Blossom Dragon Game Engine & Web Audio Synthesizer
             const skyWorldEl = document.getElementById('skyRealmWorld');
             const canvas = document.getElementById('skyCanvas');
             const ctx = canvas ? canvas.getContext('2d') : null;
-            const classicViewBtn = document.getElementById('classicViewBtn');
-            const enterFlightBtn = document.getElementById('enterFlightBtn');
+            const soundToggleBtn = document.getElementById('soundToggleBtn');
             const breathBtn = document.getElementById('breathBtn');
             const realmDock = document.getElementById('realmDock');
             const realmInteractBanner = document.getElementById('realmInteractBanner');
@@ -3111,8 +2892,183 @@
             const realmModalBadge = document.getElementById('realmModalBadge');
             const realmModalClose = document.getElementById('realmModalClose');
 
+            // Celestial Sakura Web Audio Synthesizer (zero external audio files)
+            const DragonAudio = (() => {
+                let audioCtx = null;
+                let masterGain = null;
+                let ambientTimer = null;
+                let isMuted = false;
+                try {
+                    isMuted = localStorage.getItem('dragonSoundMuted') === 'true';
+                } catch (_) {}
+
+                const pentatonic = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
+
+                function syncButton() {
+                    if (!soundToggleBtn) return;
+                    soundToggleBtn.classList.toggle('muted', isMuted);
+                    soundToggleBtn.setAttribute('aria-pressed', String(isMuted));
+                    soundToggleBtn.innerHTML = isMuted
+                        ? '<i class="fas fa-volume-mute"></i> <span>Muted</span>'
+                        : '<i class="fas fa-volume-up"></i> <span>Sound On</span>';
+                }
+
+                function ensureContext() {
+                    if (isMuted) return null;
+                    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtor) return null;
+                    if (!audioCtx) {
+                        audioCtx = new AudioCtor();
+                        masterGain = audioCtx.createGain();
+                        masterGain.gain.value = 0.28;
+                        masterGain.connect(audioCtx.destination);
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                    startAmbient();
+                    return audioCtx;
+                }
+
+                function playTone(freq, duration = 0.45, type = 'sine', volume = 0.14, delay = 0) {
+                    const ac = ensureContext();
+                    if (!ac || !masterGain || isMuted) return;
+                    const now = ac.currentTime + delay;
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.start(now);
+                    osc.stop(now + duration + 0.03);
+                }
+
+                function startAmbient() {
+                    if (ambientTimer || isMuted || !audioCtx) return;
+                    const scheduleNext = () => {
+                        if (isMuted) {
+                            ambientTimer = null;
+                            return;
+                        }
+                        if (audioCtx && audioCtx.state === 'running') {
+                            const note = pentatonic[Math.floor(Math.random() * pentatonic.length)];
+                            playTone(note, 1.9, 'sine', 0.055, 0);
+                            if (Math.random() > 0.5) {
+                                playTone(note * 1.5, 1.4, 'triangle', 0.02, 0.18);
+                            }
+                        }
+                        ambientTimer = setTimeout(scheduleNext, 2200 + Math.random() * 1800);
+                    };
+                    ambientTimer = setTimeout(scheduleNext, 600);
+                }
+
+                function stopAmbient() {
+                    if (ambientTimer) {
+                        clearTimeout(ambientTimer);
+                        ambientTimer = null;
+                    }
+                }
+
+                function toggleMute() {
+                    isMuted = !isMuted;
+                    try {
+                        localStorage.setItem('dragonSoundMuted', String(isMuted));
+                    } catch (_) {}
+                    syncButton();
+                    if (isMuted) {
+                        stopAmbient();
+                        if (masterGain && audioCtx) {
+                            masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+                        }
+                        showToast('Sound muted');
+                    } else {
+                        const ac = ensureContext();
+                        if (masterGain && ac) {
+                            masterGain.gain.setTargetAtTime(0.28, ac.currentTime, 0.04);
+                        }
+                        playTone(783.99, 0.3, 'sine', 0.12, 0);
+                        playTone(1174.66, 0.45, 'sine', 0.12, 0.08);
+                        showToast('Celestial sound enabled');
+                    }
+                }
+
+                function playBreath() {
+                    const ac = ensureContext();
+                    if (!ac || !masterGain || isMuted) return;
+                    const dur = 0.42;
+                    const bufSize = Math.floor(ac.sampleRate * dur);
+                    const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+                    const data = buf.getChannelData(0);
+                    for (let i = 0; i < bufSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+                    }
+                    const noise = ac.createBufferSource();
+                    noise.buffer = buf;
+                    const filter = ac.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(950, ac.currentTime);
+                    filter.frequency.exponentialRampToValueAtTime(320, ac.currentTime + dur);
+                    filter.Q.value = 1.6;
+                    const gain = ac.createGain();
+                    gain.gain.setValueAtTime(0.001, ac.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.18, ac.currentTime + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(masterGain);
+                    noise.start();
+                    playTone(1174.66, 0.28, 'sine', 0.07, 0.02);
+                    playTone(1479.98, 0.32, 'sine', 0.06, 0.09);
+                }
+
+                function playRing() {
+                    playTone(659.25, 0.22, 'sine', 0.13, 0);
+                    playTone(987.77, 0.26, 'sine', 0.13, 0.07);
+                    playTone(1318.51, 0.4, 'triangle', 0.11, 0.14);
+                }
+
+                function playLantern() {
+                    playTone(880.0, 0.55, 'sine', 0.13, 0);
+                    playTone(1318.51, 0.55, 'triangle', 0.07, 0.04);
+                }
+
+                function playRealmOpen(isNew) {
+                    if (isNew) {
+                        [587.33, 739.99, 880.0, 1174.66, 1318.51].forEach((n, idx) => {
+                            playTone(n, 0.55, idx % 2 === 0 ? 'sine' : 'triangle', 0.12, idx * 0.075);
+                        });
+                    } else {
+                        playTone(587.33, 0.25, 'sine', 0.1, 0);
+                        playTone(880.0, 0.35, 'sine', 0.1, 0.07);
+                    }
+                }
+
+                function playUiClick() {
+                    playTone(783.99, 0.14, 'sine', 0.08, 0);
+                }
+
+                syncButton();
+                return {
+                    unlock: ensureContext,
+                    toggleMute,
+                    playBreath,
+                    playRing,
+                    playLantern,
+                    playRealmOpen,
+                    playUiClick
+                };
+            })();
+
+            if (soundToggleBtn) {
+                soundToggleBtn.addEventListener('click', () => DragonAudio.toggleMute());
+            }
+
             const realms = [
-                { id: 'about', name: 'Origin Nest', subtitle: 'About Me', icon: 'fa-feather-pointed', sections: ['about'], x: 540, yRatio: 0.56, accent: '#db2777', kind: 'nest' },
+                { id: 'about', name: 'Origin Nest', subtitle: 'Overview & About Me', icon: 'fa-feather-pointed', sections: ['home', 'about'], x: 540, yRatio: 0.56, accent: '#db2777', kind: 'nest' },
                 { id: 'skills', name: 'Elemental Forges', subtitle: 'Technical Stack', icon: 'fa-fire-flame-curved', sections: ['skills'], x: 1140, yRatio: 0.41, accent: '#e11d48', kind: 'forge' },
                 { id: 'experience', name: 'Guild Quests', subtitle: 'Work Experience', icon: 'fa-scroll', sections: ['experience'], x: 1760, yRatio: 0.58, accent: '#be185d', kind: 'pagoda' },
                 { id: 'projects', name: 'Blossom Vault', subtitle: 'Featured Projects', icon: 'fa-gem', sections: ['projects'], x: 2400, yRatio: 0.43, accent: '#d97706', kind: 'vault' },
@@ -3125,7 +3081,6 @@
             const discovered = new Set();
             let spiritScore = 0;
             let activeMounted = [];
-            let flightActive = document.body.classList.contains('flight-mode-active');
             let animFrameId = null;
 
             // Dragon & Camera state
@@ -3238,7 +3193,10 @@
                     btn.className = 'realm-dock-btn';
                     btn.setAttribute('data-realm', realm.id);
                     btn.innerHTML = `<i class="fas ${realm.icon}"></i> <span>${i + 1}. ${realm.name}</span> <i class="fas fa-check-circle done-dot" style="display:none;"></i>`;
-                    btn.addEventListener('click', () => flyToRealm(realm, true));
+                    btn.addEventListener('click', () => {
+                        DragonAudio.playUiClick();
+                        flyToRealm(realm, true);
+                    });
                     realmDock.appendChild(btn);
                 });
             }
@@ -3260,6 +3218,7 @@
 
                 const isNew = !discovered.has(realm.id);
                 discovered.add(realm.id);
+                DragonAudio.playRealmOpen(isNew);
                 if (isNew) {
                     spiritScore += 100;
                     showToast(`Realm Discovered: ${realm.name} (+100 Spirit)`);
@@ -3318,6 +3277,7 @@
             function triggerBreath() {
                 if (breathCooldown > 0) return;
                 breathCooldown = 14;
+                DragonAudio.playBreath();
                 const headX = dragon.x + Math.cos(dragon.angle) * 28 * dragon.facing;
                 const headY = dragon.y + Math.sin(dragon.angle) * 18;
                 spawnBurst(headX, headY, 22, true, dragon.facing, Math.sin(dragon.angle) * 0.4);
@@ -3327,6 +3287,7 @@
                     if (!l.lit && Math.hypot(l.x - headX, ly - headY) < 230) {
                         l.lit = true;
                         spiritScore += 25;
+                        DragonAudio.playLantern();
                         spawnBurst(l.x, ly, 16, false);
                         updateHudStats();
                         showToast('Sky Lantern Ignited! +25 Spirit');
@@ -3335,26 +3296,6 @@
             }
 
             if (breathBtn) breathBtn.addEventListener('click', triggerBreath);
-
-            function setMode(enableFlight) {
-                flightActive = enableFlight;
-                if (!enableFlight) {
-                    closeRealmModal();
-                    document.body.classList.remove('flight-mode-active');
-                    if (animFrameId) {
-                        cancelAnimationFrame(animFrameId);
-                        animFrameId = null;
-                    }
-                    window.scrollTo({ top: 0, behavior: 'auto' });
-                } else {
-                    document.body.classList.add('flight-mode-active');
-                    resizeCanvas();
-                    startFlightLoop();
-                }
-            }
-
-            if (classicViewBtn) classicViewBtn.addEventListener('click', () => setMode(false));
-            if (enterFlightBtn) enterFlightBtn.addEventListener('click', () => setMode(true));
 
             function resizeCanvas() {
                 if (!canvas || !ctx) return;
@@ -3371,9 +3312,7 @@
                 }
             }
 
-            window.addEventListener('resize', () => {
-                if (flightActive) resizeCanvas();
-            });
+            window.addEventListener('resize', resizeCanvas);
 
             // Input listeners
             window.addEventListener('keydown', (e) => {
@@ -3387,11 +3326,11 @@
                         return;
                     }
                 }
-                if (!flightActive) return;
                 if (realmModal && realmModal.classList.contains('active')) return;
                 const tag = document.activeElement ? document.activeElement.tagName : '';
                 if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
+                DragonAudio.unlock();
                 const k = e.key.toLowerCase();
                 keys[k] = true;
                 if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
@@ -3403,6 +3342,7 @@
                     dragon.autoOpenRealm = null;
                 }
                 if (k === ' ') triggerBreath();
+                if (k === 'm') DragonAudio.toggleMute();
                 if ((k === 'e' || k === 'enter') && nearbyRealm) {
                     openRealmModal(nearbyRealm);
                 }
@@ -3414,7 +3354,7 @@
 
             if (canvas) {
                 canvas.addEventListener('pointerdown', (e) => {
-                    if (!flightActive) return;
+                    DragonAudio.unlock();
                     const rect = canvas.getBoundingClientRect();
                     const sx = e.clientX - rect.left;
                     const sy = e.clientY - rect.top;
@@ -3424,6 +3364,7 @@
                     for (const realm of realms) {
                         const iy = realm.yRatio * viewH;
                         if (Math.hypot(wx - realm.x, sy - (iy - 25)) < 115) {
+                            DragonAudio.playUiClick();
                             flyToRealm(realm, true);
                             return;
                         }
@@ -3708,7 +3649,7 @@
             }
 
             function stepFlight(time) {
-                if (!flightActive || !ctx) return;
+                if (!ctx) return;
                 if (breathCooldown > 0) breathCooldown--;
 
                 // Background Dawn Blush Sky Gradient
@@ -3820,6 +3761,7 @@
                     if (Math.hypot(dragon.x - ring.x, dragon.y - ry) < 42) {
                         ring.collected = true;
                         spiritScore += 50;
+                        DragonAudio.playRing();
                         spawnBurst(ring.x, ry, 20, false);
                         updateHudStats();
                         showToast('Spirit Ring Collected! +50 Spirit');
@@ -3934,10 +3876,8 @@
 
             buildDock();
             updateHudStats();
-            if (flightActive) {
-                resizeCanvas();
-                startFlightLoop();
-            }
+            resizeCanvas();
+            startFlightLoop();
         });
     </script>
 </body>
